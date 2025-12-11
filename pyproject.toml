@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geopath"
+version = "1.0.0"
+description = "A Python software package for least-cost transmission line routing."
+authors = [
+    { name="Kendall Mongird" },
+    { name="Eran Schweitzer" }
+]
+
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "geopandas",
+    "pandas",
+    "numpy",
+    "tqdm",
+    "joblib",
+    "rasterio",
+    "shapely",
+    "tomli",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
