@@ -42,6 +42,24 @@ The following is the recommended workflow for contributing to **geopath**:
    pytest
    ```
 
+   The test suite is organized by module (`tests/test_<module>.py`) and
+   includes both fast unit tests and a smaller set of `integration`-marked
+   tests that run the real A* router end-to-end against the bundled sample
+   dataset at `example_data/`. To see coverage, install the `dev` extra
+   (includes `pytest-cov`) and run:
+
+   ```bash
+   pip install -e .[dev]
+   pytest --cov=geopath --cov-report=term-missing
+   ```
+
+   To run only the fast unit tests and skip the end-to-end integration
+   tests:
+
+   ```bash
+   pytest -m "not integration"
+   ```
+
    Changes to the documentation can be made in the `docs/` directory. Install the documentation dependencies with:
 
    ```bash
