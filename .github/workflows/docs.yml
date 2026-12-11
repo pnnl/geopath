@@ -9,6 +9,8 @@ on:
       - "quickstart.ipynb"
       - "example_data/**"
       - "pyproject.toml"
+      - "LICENSE"
+      - "DISCLAIMER.md"
       - ".github/workflows/docs.yml"
   pull_request:
     branches: [main]
@@ -18,6 +20,8 @@ on:
       - "quickstart.ipynb"
       - "example_data/**"
       - "pyproject.toml"
+      - "LICENSE"
+      - "DISCLAIMER.md"
       - ".github/workflows/docs.yml"
   workflow_dispatch: {}
 
