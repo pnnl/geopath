@@ -26,7 +26,7 @@ uses to route individual lines.
 At a high level, `geopath`:
 
 1. Reads one or more geospatial raster layers describing the cost (or
-   exclusion) of building transmission infrastructure through each grid
+   exclusion) of building transmission infrastructure through each 1-km resolution grid
    cell of a region, as defined in a [configuration file](user_guide.md#configuration-file).
 2. Uses the [A* search algorithm](user_guide.md#search-algorithm) to
    iteratively explore the grid outward from the start point: at each step,

@@ -4,7 +4,7 @@ A Python software package for least-cost transmission line routing.
 
 ## Description
 
-`geopath` is a Python package for least-cost transmission line routing. Given a set of start/goal connection points and a set of geospatial cost raster layers (e.g. terrain slope, land cover, right-of-way acquisition cost, environmental sensitivity, existing infrastructure, and exclusion zones), geopath identifies the lowest-cost physical route for a new transmission line between each pair of points, accounting for the real-world geographic, regulatory, and engineering factors that drive where transmission infrastructure can and should be built.
+`geopath` is a Python package for least-cost transmission line routing. Given a set of start/goal connection points and a set of geospatial cost raster layers (e.g. terrain slope, land cover, right-of-way acquisition cost, environmental sensitivity, existing infrastructure, and exclusion zones), geopath identifies the lowest-cost physical route for a new transmission line between each pair of points, accounting for the real-world geographic, regulatory, and engineering factors that drive where transmission infrastructure can be built.
 
 <p align="center">
   <img alt="Example CONUS transmission routing cost surface, 230kV, in $ million per km" src="docs/_static/conus_cost_surface.png" width="800" />
@@ -61,22 +61,18 @@ from run_transmission import run
 
 ## Documentation
 
-Full documentation -- including an About page describing the model, a
-runnable Quickstart, and a complete User Guide -- is hosted at
-**[pnnl.github.io/geopath](https://pnnl.github.io/geopath/)**. This site is
-rebuilt and redeployed automatically whenever changes are merged into
-`main`.
-
-The documentation source lives in the `docs/` directory of this repository
-and can also be built locally with Sphinx (see
-[Contributing](docs/contributing.md)) if you'd rather browse it offline or
-are working on a docs change yourself.
+Full documentation is hosted at
+**[pnnl.github.io/geopath](https://pnnl.github.io/geopath/)**. 
 
 ## Citation
 
 If you use `geopath` in your work, please cite it using the metadata in
 [`CITATION.cff`](CITATION.cff), or via the "Cite this repository" button on
 the [GitHub repository page](https://github.com/pnnl/geopath).
+
+```text
+Mongird, K., & Schweitzer, E. (2026). geopath (Version 1.0.0) [Computer software]. Pacific Northwest National Laboratory. https://github.com/pnnl/geopath
+```
 
 ## License
 
