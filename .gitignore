@@ -70,3 +70,23 @@ Thumbs.db
 .mypy_cache/
 .dmypy.json
 dmypy.json
+
+# Local progress/memory file
+PROGRESS.md
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sphinx docs build output (rebuild locally with sphinx-build)
+docs/_build/
+
+# Routed output shapefiles generated when running the quickstart notebook/examples
+example_data/routes.*
+
+# scripts/build_cost_surface_gif.py one-off visualization outputs: ignore
+# large raw/intermediate render artifacts, but NOT
+# scripts/_cache/routed_lines.geojson -- that's the small (~115 KB) cached
+# A* routing result that lets the expensive (~2 min/route) model run be
+# skipped entirely on future re-renders, so it's intentionally committed.
+scripts/_cache/*.gif
+scripts/_cache/_frame_*.png

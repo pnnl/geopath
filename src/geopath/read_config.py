@@ -19,6 +19,14 @@ def get_config(
     Raises:
         AttributeError: Raises an AttributeError if no path is provided.
         FileNotFoundError: Raises a FileNotFoundError if no file is found at the path provided.
+
+    Examples:
+        >>> from geopath import read_config
+        >>> config = read_config.get_config("config.toml")
+        >>> config["run_settings"]["input_file"]
+        'connections.csv'
+        >>> sorted(config["line_settings"])
+        ['single_circuit_230kv', 'single_circuit_500kv', 'single_circuit_69kv']
     """
 
     # if no config file is passed

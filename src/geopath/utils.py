@@ -12,6 +12,12 @@ def load_config(filepath:str) -> dict:
 
     Returns:
         dict: A dictionary containing the configuration settings
+
+    Examples:
+        >>> from geopath import utils
+        >>> config = utils.load_config("config.toml")
+        >>> sorted(config.keys())
+        ['layers', 'line_settings', 'run_settings']
     """
     with open(filepath, mode='rb') as f:
         inputs = tomli.load(f)

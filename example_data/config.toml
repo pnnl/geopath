@@ -1,0 +1,103 @@
+## Sample configuration for the geopath quickstart.
+##
+## This is a small example configuration using cost raster layers clipped to
+## a ~70 km x 65 km window in the Appalachian mountains of western Virginia /
+## West Virginia, so this example runs in seconds instead of requiring
+## full-region rasters. This area has several natural exclusion zones
+## (e.g. protected forest land), so the sample routes have to navigate
+## around them rather than traveling in a straight line.
+
+[run_settings]
+input_file = "connections.csv"
+template_grid_path = "exclusion_areas.tif"
+
+[line_settings.single_circuit_69kv]
+base_cost_dollars_per_km = 820634
+afudc_overhead_cost_fraction = 0.175
+acsr_multiplier = 1.0
+acss_multiplier = 1.0
+htls_multiplier = 1.0
+lattice_multiplier = 0.90
+tubular_steel_multiplier = 1.0
+row_width_meters = 24
+
+[line_settings.single_circuit_230kv]
+base_cost_dollars_per_km = 1040660
+afudc_overhead_cost_fraction = 0.175
+acsr_multiplier = 1.0
+acss_multiplier = 1.0
+htls_multiplier = 1.0
+lattice_multiplier = 0.90
+tubular_steel_multiplier = 1.0
+row_width_meters = 38
+
+[line_settings.single_circuit_500kv]
+base_cost_dollars_per_km = 2096636
+afudc_overhead_cost_fraction = 0.175
+acsr_multiplier = 1.0
+acss_multiplier = 1.08
+htls_multiplier = 3.60
+lattice_multiplier = 1.0
+tubular_steel_multiplier = 1.5
+row_width_meters = 60
+
+[layers.row_cost]
+file_path = "row_cost.tif"
+type = "row"
+
+[layers.slope]
+file_path = "slope.tif"
+type = "mapped_multiplier"
+[layers.slope.value_map]
+0  = 1
+1  = 1
+2  = 1.4
+3  = 1.4
+4  = 1.4
+5  = 1.4
+6  = 1.4
+7  = 1.4
+8  = 1.4
+9  = 1.75
+
+[layers.land_cover]
+file_path = "land_cover.tif"
+type = "mapped_multiplier"
+[layers.land_cover.value_map]
+11 = 1 # open water
+12 = 1 # perennial ice
+21 = 1 # urban
+22 = 1 # urban
+23 = 1 # urban
+24 = 1 # urban
+31 = 1.05 # barren land
+41 = 2.25 # forest
+42 = 2.25 # forest
+43 = 2.25 # forest
+52 = 1 # shrub
+71 = 1 # grassland
+81 = 1 # pasture
+82 = 1 # cropland
+90 = 1.2 # wetlands
+95 = 1.2 # wetlands
+250 = 1 # no data
+
+[layers.exclusion_areas]
+file_path = "exclusion_areas.tif"
+type = "exclusion"
+
+[layers.environment_class]
+file_path = "environment_class.tif"
+type = "mapped_multiplier"
+[layers.environment_class.value_map]
+0 = 1
+1 = 1
+2 = 1.25
+3 = 2
+
+[layers.existing_transmission]
+file_path = "existing_transmission.tif"
+type = "override_mapped_multiplier"
+[layers.existing_transmission.value_map]
+0 = 0 # 0 is a free ROW where raster values are 0
+1 = 1

@@ -42,13 +42,27 @@ The following is the recommended workflow for contributing to **geopath**:
    pytest
    ```
 
-   Changes to the documentation can be made in the `docs/` directory. To view your changes, ensure you have the development dependencies installed and run the following from the `docs/` directory:
+   Changes to the documentation can be made in the `docs/` directory. Install the documentation dependencies with:
+
+   ```bash
+   pip install -e .[docs]
+   ```
+
+   Then, from the `docs/` directory, build the site:
 
    ```bash
    sphinx-build -b html . _build/html
    ```
 
-   This will generate your new documentation in a directory named `docs/_build/html`. You can open the `index.html` in your browser to view the documentation site locally. If your changes are merged into the main branch of **geopath**, changes in your documentation will go live as well.
+   This will generate your new documentation in a directory named `docs/_build/html`. You can open the `index.html` in your browser to view the documentation site locally. A [GitHub Actions workflow](https://github.com/pnnl/geopath/actions/workflows/docs.yml) rebuilds and deploys the documentation to GitHub Pages automatically whenever changes are merged into the `main` branch, so once your pull request is merged, your documentation changes will go live at the hosted docs site (see the badge/link at the top of the main [README](https://github.com/pnnl/geopath#readme)) without any additional action on your part.
+
+   If you edit `quickstart.ipynb` (at the repository root; `docs/quickstart.ipynb`
+   is a symlink to it so Sphinx can render it), re-execute it before
+   rebuilding the site so its outputs stay in sync with its code:
+
+   ```bash
+   jupyter nbconvert --to notebook --execute --inplace quickstart.ipynb
+   ```
 
 4. **Push your changes to the remote**
 
@@ -62,3 +76,17 @@ The following is the recommended workflow for contributing to **geopath**:
    - **Summary**: A description of the environment you are using (OS, Python version, etc.), logic, any caveats, and a summary of changes that were made.
 
 6. If approved, your pull request will be merged into the main branch by a **geopath** admin and a release will be conducted subsequently. **geopath** uses [semantic versioning](https://semver.org/) for versioned releases.
+
+## Maintainers: one-time GitHub Pages setup
+
+The `.github/workflows/docs.yml` workflow builds and deploys the
+documentation on every push to `main`, but GitHub Pages must first be
+pointed at GitHub Actions as its deployment source -- this is a one-time
+repository setting, not something the workflow file can configure itself:
+
+1. Go to the repository's **Settings -> Pages**.
+2. Under **Build and deployment -> Source**, select **GitHub Actions**
+   (not "Deploy from a branch").
+3. Push to `main` (or re-run the workflow manually from the **Actions**
+   tab) to trigger the first deployment. The site will then be live at
+   `https://pnnl.github.io/geopath/`.

@@ -90,12 +90,12 @@ def calculate_move_cost(current: tuple,
     """
     Calculate the cost of moving from the current grid cell to a neighboring grid cell.
 
-    The cost of moving from the current grid cell to a neighboring grid cell is calculated as the 
+    The cost of moving from the current grid cell to a neighboring grid cell is calculated as the
     Euclidean distance between the two grid cells multiplied by weighted cost of building transmission across
-     the remaining portion of the current cell and halfway into the neighboring cell. The transmission cost
-      is the cost to build the transmission ($/meter) multiplier by the cost multiplier of the appropriate grid cell. 
-      The output of this function only returns the additional cost due to the multiplier, not inclusive of
-      the base transmission line cost.
+    the remaining portion of the current cell and halfway into the neighboring cell. The transmission cost
+    is the cost to build the transmission ($/meter) multiplier by the cost multiplier of the appropriate grid cell.
+    The output of this function only returns the additional cost due to the multiplier, not inclusive of
+    the base transmission line cost.
 
     Args:
         current: current grid cell
@@ -138,8 +138,8 @@ def calculate_row_cost(current: tuple,
 
     The row cost of moving from the current grid cell to a neighboring grid cell is calculated as the
     Euclidean distance between the two grid cells multiplied by weighted cost of row for
-        the remaining portion of the current cell and halfway into the neighboring cell. 
-        The output of this function only returns the total ROW cost for the given row_grid.
+    the remaining portion of the current cell and halfway into the neighboring cell.
+    The output of this function only returns the total ROW cost for the given row_grid.
 
     Args:
         current: current grid cell

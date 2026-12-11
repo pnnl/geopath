@@ -4,12 +4,11 @@ A Python software package for least-cost transmission line routing.
 
 ## Description
 
-`geopath` provides utilities for working with geospatial grid layers, coordinate transformations, and cost surface analysis for transmission routing and related spatial workflows. It includes:
+`geopath` is a Python package for least-cost transmission line routing. Given a set of start/goal connection points and a set of geospatial cost raster layers (e.g. terrain slope, land cover, right-of-way acquisition cost, environmental sensitivity, existing infrastructure, and exclusion zones), geopath identifies the lowest-cost physical route for a new transmission line between each pair of points, accounting for the real-world geographic, regulatory, and engineering factors that drive where transmission infrastructure can and should be built.
 
-- Tools for converting between latitude/longitude and projected coordinate systems
-- Utilities for building cost and navigation grids from configuration dictionaries
-- Support for exclusion, multiplier, direct, and mapped cost layers
-- Ready-to-use routines for integrating with geospatial data and modeling pipelines
+<p align="center">
+  <img alt="Example CONUS transmission routing cost surface, 230kV, in $ million per km" src="docs/_static/conus_cost_surface.png" width="800" />
+</p>
 
 <p align="center">
   <a href="https://www.python.org/">
@@ -39,6 +38,9 @@ A Python software package for least-cost transmission line routing.
   <a href="https://github.com/hukkin/tomli">
     <img alt="tomli" src="https://img.shields.io/badge/tomli-%3E%3D1.0.0-546e7a?logoColor=white" />
   </a>
+  <a href="https://pnnl.github.io/geopath/">
+    <img alt="Documentation" src="https://img.shields.io/badge/docs-pnnl.github.io%2Fgeopath-2c5f8a" />
+  </a>
 </p>
 
 ---
@@ -56,6 +58,29 @@ Import functions from the package after installation:
 ```python
 from run_transmission import run
 ```
+
+## Documentation
+
+Full documentation -- including an About page describing the model, a
+runnable Quickstart, and a complete User Guide -- is hosted at
+**[pnnl.github.io/geopath](https://pnnl.github.io/geopath/)**. This site is
+rebuilt and redeployed automatically whenever changes are merged into
+`main`.
+
+The documentation source lives in the `docs/` directory of this repository
+and can also be built locally with Sphinx (see
+[Contributing](docs/contributing.md)) if you'd rather browse it offline or
+are working on a docs change yourself.
+
+## Citation
+
+If you use `geopath` in your work, please cite it using the metadata in
+[`CITATION.cff`](CITATION.cff), or via the "Cite this repository" button on
+the [GitHub repository page](https://github.com/pnnl/geopath).
+
+## License
+
+`geopath` is released under the [BSD 2-Clause License](LICENSE).
 
 ## Disclaimer
 

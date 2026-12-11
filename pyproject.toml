@@ -24,6 +24,22 @@ dependencies = [
     "tomli",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+docs = [
+    "sphinx",
+    "myst-nb",
+    "furo",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "jupyter",
+    "nbconvert",
+    "matplotlib",
+    "contextily",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
