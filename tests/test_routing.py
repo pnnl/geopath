@@ -232,11 +232,10 @@ class TestDeterminePath:
         assert g[(2, 2)] == 0
 
     def test_higher_cost_multiplier_region_is_avoided(self):
-        # a 5x5 grid where the middle column is much more expensive to
-        # cross than going around it
+        # Leave low-cost corridors around the expensive middle-column patch.
         nav_grid = np.zeros((5, 5))
         mult_grid = np.ones((5, 5))
-        mult_grid[:, 2] = 100.0  # expensive middle column
+        mult_grid[1:4, 2] = 100.0
 
         path, g = routing.determine_path(
             start=(2, 0), goal=(2, 4), navigation_grid=nav_grid,
@@ -244,11 +243,6 @@ class TestDeterminePath:
             multiplier_grid_list=[mult_grid], row_grid_list=[],
             direct_grid_list=[], override_grid_list=[],
         )
-        # the path should deviate from a straight horizontal line through
-        # row 2 to avoid the expensive column where possible
-        middle_col_crossings = [p for p in path if p[1] == 2]
-        # it still has to cross column 2 somewhere (can't go around a 5-row
-        # grid), but confirm the router returned a valid connected path
         assert path[0] == (2, 0)
         assert path[-1] == (2, 4)
-        assert len(middle_col_crossings) >= 1
+        assert all(mult_grid[row, col] == 1.0 for row, col in path)
