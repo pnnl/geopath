@@ -245,6 +245,93 @@ class TestRunWithConfigFile:
             gdf_from_file["length_km"].iloc[0]
         )
 
+    def test_full_run_with_same_start_and_goal(self, example_data_dir, monkeypatch):
+        # end-to-end (not just route_single_connection) check of the
+        # start-equals-goal edge case documented in the User Guide: cost
+        # should be 0 and geometry should be missing, without raising.
+        monkeypatch.chdir(example_data_dir)
+        connection_df = pd.DataFrame([{
+            "start_id": "bus_1", "start_lat": 37.6397, "start_lon": -79.9538,
+            "goal_id": "bus_1_dup", "goal_lat": 37.6397, "goal_lon": -79.9538,
+            "line_type": "single_circuit_230kv", "conductor": "acss", "structure": "tubular_steel",
+        }])
+        gdf = run_transmission.run(config_file="config.toml", connection_df=connection_df)
+
+        assert gdf["thous_usd"].iloc[0] == 0
+        assert gdf["geometry"].iloc[0] is None
+
+    def test_full_run_with_unroutable_connection_does_not_block_others(
+        self, example_data_dir, monkeypatch
+    ):
+        # end-to-end check of the unroutable-connection edge case documented
+        # in the User Guide: one unroutable connection (goal made
+        # unreachable by patching the template raster to add a hard
+        # barrier) should come back with NaN cost/geometry, without
+        # preventing a second, perfectly normal connection in the same
+        # batch from routing successfully.
+        import shutil
+
+        import numpy as np
+        import rasterio
+
+        monkeypatch.chdir(example_data_dir)
+
+        # build a modified copy of the exclusion raster with a wall added
+        # that isolates the bus_1->bus_2 route, leaving bus_3->bus_4 (a
+        # different part of the grid) untouched.
+        blocked_path = "exclusion_areas_blocked.tif"
+        shutil.copy("exclusion_areas.tif", blocked_path)
+        with rasterio.open(blocked_path, "r+") as src:
+            data = src.read(1)
+            # rows 40-50 sit strictly between bus_1's start and goal grid
+            # cells in this sample raster, isolating that route, while
+            # staying clear of bus_3/bus_4's part of the grid (rows 1-27)
+            # -- verified geometrically with handle_coordinates before
+            # writing this test.
+            data[40:50, :] = 1  # mark these rows as excluded
+            src.write(data, 1)
+
+        try:
+            import tomli
+
+            with open("config.toml", "rb") as f:
+                config_dict = tomli.load(f)
+            config_dict["layers"]["exclusion_areas"]["file_path"] = blocked_path
+            config_dict["run_settings"]["template_grid_path"] = blocked_path
+
+            connection_df = pd.read_csv("connections.csv")
+            connection_df = connection_df[
+                connection_df["start_id"].isin(["bus_1", "bus_3"])
+            ]
+
+            gdf = run_transmission.run(config_dict=config_dict, connection_df=connection_df)
+
+            unroutable_row = gdf[gdf["start_id"] == "bus_1"].iloc[0]
+            other_row = gdf[gdf["start_id"] == "bus_3"].iloc[0]
+
+            assert np.isnan(unroutable_row["thous_usd"])
+            assert unroutable_row["geometry"] is None
+            # the other connection in the same batch should still route
+            # normally despite the first one failing
+            assert other_row["thous_usd"] > 0
+            assert other_row["geometry"] is not None
+        finally:
+            os.remove(blocked_path)
+
+    def test_out_of_bounds_coordinate_raises_for_whole_batch(
+        self, example_data_dir, monkeypatch
+    ):
+        # end-to-end check of the out-of-bounds edge case documented in the
+        # User Guide: a single out-of-bounds connection raises ValueError
+        # and interrupts the entire run(), rather than being skipped.
+        monkeypatch.chdir(example_data_dir)
+        connection_df = pd.read_csv("connections.csv")
+        connection_df.loc[0, "start_lat"] = 0.0
+        connection_df.loc[0, "start_lon"] = 0.0
+
+        with pytest.raises(ValueError):
+            run_transmission.run(config_file="config.toml", connection_df=connection_df)
+
     def test_log_file_is_written(self, example_data_dir, monkeypatch, tmp_path):
         import logging
 

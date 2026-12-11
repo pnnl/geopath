@@ -149,6 +149,70 @@ The following line settings are used as config defaults if no values are specifi
 
 If no raster file paths are specified, a navigation grid will be created with the source and goal coordinates as the extent. The line returned will be the straight euclidean distance between points and the cost of the default transmission line across that distance.
 
+## Edge Cases and Error Handling
+
+This section describes what `geopath` does in a few situations that come
+up in practice: a start and goal point that can't be connected, a
+connection where the start and goal are the same point, and coordinates
+that fall outside the raster/grid extent.
+
+### Unroutable connections (e.g. a point isolated by exclusion zones)
+
+If no path exists between a start and goal point -- for example, the goal
+is on an "island" fully surrounded by `exclusion` cells, or an exclusion
+zone forms a barrier with no way around it within the navigation grid's
+extent -- the A* search exhausts all reachable cells without ever reaching
+the goal. In this case:
+
+- `thous_usd` is set to `NaN` for that connection.
+- `geometry` is set to `None`/`NaN` for that connection (no line is drawn).
+- An error is logged (visible in the console, or written to `log_file` if
+  one was provided) in the form:
+  `No path found for route <run_id> from <start_id> (<start_lat>, <start_lon>) to <goal_id> (<goal_lat>, <goal_lon>).`
+- If `verbose=True`, a `✗ Failed route ...` message is also printed.
+- **Routing continues for all other connections in the batch** -- an
+  unroutable connection does not stop or fail the overall `run()` call.
+  The returned GeoDataFrame still includes a row for the unroutable
+  connection, with `NaN`/`None` values as described above, so you can
+  filter on `thous_usd.isna()` afterward to identify which connections
+  failed to route.
+
+### Start equals goal
+
+If a connection's start and goal coordinates resolve to the *same* grid
+cell (e.g. identical lat/lon, or two different lat/lon pairs that happen to
+fall within the same grid cell at the raster's resolution), `geopath`
+treats this as a zero-length connection rather than attempting to search
+for a path:
+
+- `thous_usd` is set to `0`.
+- `geometry` is set to `None`/`NaN` (there is no line to draw for a
+  zero-length connection).
+- If `verbose=True`, a `✓ Completed route ... (same coordinates)` message
+  is printed -- this is treated as a successful (trivial) route, not a
+  failure.
+
+### Coordinates outside the grid extent
+
+If a start or goal coordinate falls outside the bounds of the navigation
+grid (for example, a connection point outside the spatial extent covered
+by the cost raster layers, or a typo in the input CSV that puts a
+coordinate in the wrong hemisphere), `geopath` raises a `ValueError`
+(`"<start/goal> coordinates are out of bounds."`) rather than silently
+skipping that connection.
+
+Unlike an unroutable connection (see above), **this is not caught and
+recovered from per-connection** -- it propagates up and interrupts the
+`run()` call for the entire batch, not just the one offending connection.
+If one connection in a larger input CSV has an out-of-bounds coordinate,
+none of the connections in that run will produce output; the affected
+connection should be identified and corrected (or removed) before
+re-running. Note that `run()` first attempts parallel execution via
+`joblib`; if a `ValueError` is raised there, it falls back to sequential
+execution and the same `ValueError` is raised again from the sequential
+path, so you will typically see a `Parallel execution failed: ...` message
+followed by the `ValueError` traceback.
+
 ## Formulation
 
 ### Search Algorithm

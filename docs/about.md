@@ -10,7 +10,7 @@ environmental sensitivity, existing infrastructure, and exclusion zones),
 `geopath` identifies the lowest-cost physical route for a new transmission
 line between each pair of points, accounting for the real-world
 geographic, regulatory, and engineering factors that drive where
-transmission infrastructure can and should be built.
+transmission infrastructure can be built.
 
 ```{figure} _static/conus_cost_surface.png
 :alt: Map of the contiguous United States showing a transmission routing cost surface, from $0 to $4+ million per km, with higher costs in mountainous and environmentally sensitive regions.
