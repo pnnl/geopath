@@ -195,6 +195,15 @@ def build_navigation_grid(layer_dict:dict, template_path:str) -> np.ndarray:
     Returns:
         A numpy array of the navigation grid.
 
+    Examples:
+        >>> from geopath import read_config, build_grid_layers
+        >>> config = read_config.get_config("config.toml")
+        >>> navigation_grid, transform, width, height = build_grid_layers.build_navigation_grid(
+        ...     layer_dict=config["layers"],
+        ...     template_path=config["run_settings"]["template_grid_path"],
+        ... )
+        >>> navigation_grid.shape == (height, width)
+        True
     """
 
     # get dictionary of exlusion layers

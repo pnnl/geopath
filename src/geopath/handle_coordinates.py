@@ -17,6 +17,12 @@ def lat_lon_to_geo_x_y_coordinates(
 
     Returns:
         tuple of x and y coordinates in target crs
+
+    Examples:
+        >>> from geopath import handle_coordinates
+        >>> x, y = handle_coordinates.lat_lon_to_geo_x_y_coordinates(-121.69, 45.36)
+        >>> round(x), round(y)
+        (-1987671, 1149286)
     """
 
     # create geometry & reproject to target crs

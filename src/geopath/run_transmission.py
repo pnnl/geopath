@@ -303,13 +303,9 @@ def run(config_file:str=None,
     Args:
         config_file: path to the configuration file.
         output_file: path to write output geodataframe as a shapefile.
-        coord_list: list of list of coordinates. Each list in the coord_list should have 4 elements: 
-                    start_lat, start_lon, goal_lat, goal_lon in format 
-                        [
-                        [start_lat1, start_lon1, goal_lat1, goal_lon1],
-                        [start_lat2, start_lon2, goal_lat2, goal_lon2].
-                        ...
-                            ] 
+        coord_list: list of list of coordinates. Each list in the coord_list should have 4 elements:
+            start_lat, start_lon, goal_lat, goal_lon in format
+            [[start_lat1, start_lon1, goal_lat1, goal_lon1], [start_lat2, start_lon2, goal_lat2, goal_lon2], ...]
         config_dict: dictionary of configuration settings. Can be provided instead of a config file. Same nested structure as the config file.
         connection_df: optional dataframe of connections. If provided, will be used instead of reading from csv file.
         verbose: if True, shows detailed progress for each route being processed in parallel processes.
@@ -318,6 +314,45 @@ def run(config_file:str=None,
 
     Returns:
         gdf: geodataframe of transmission line routes and parameters.
+
+    Examples:
+        Run with a configuration file and a connection CSV referenced in it,
+        writing results to a shapefile::
+
+            from geopath import run_transmission
+
+            gdf = run_transmission.run(
+                config_file="config.toml",
+                output_file="routes.shp",
+            )
+
+        Run with no configuration at all -- straight-line routing at a
+        default line cost, useful for quick estimates::
+
+            from geopath import run_transmission
+
+            coord_list = [
+                [45.36, -121.69, 46.85, -121.75],  # start_lat, start_lon, goal_lat, goal_lon
+            ]
+            gdf = run_transmission.run(coord_list=coord_list)
+
+        Run entirely in-memory with a configuration dictionary and a pandas
+        DataFrame of connections, instead of files on disk::
+
+            import tomli
+            import pandas as pd
+            from geopath import run_transmission
+
+            with open("config.toml", "rb") as f:
+                config_dict = tomli.load(f)
+            connection_df = pd.read_csv("connections.csv")
+
+            gdf = run_transmission.run(
+                config_dict=config_dict, connection_df=connection_df,
+            )
+
+        See the Quickstart notebook and User Guide in the package
+        documentation for a complete runnable example with sample data.
 
     """
 

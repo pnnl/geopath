@@ -1,0 +1,4 @@
+start_id,start_lat,start_lon,goal_id,goal_lat,goal_lon,line_type,conductor,structure
+bus_1,37.6397,-79.9538,bus_2,37.5463,-80.3449,single_circuit_230kv,acss,tubular_steel
+bus_3,38.0488,-79.8989,bus_4,37.8807,-80.3432,single_circuit_500kv,acss,tubular_steel
+bus_5,37.7736,-80.4242,bus_6,37.4897,-79.8475,single_circuit_69kv,acsr,lattice

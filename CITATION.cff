@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "geopath"
+abstract: >-
+  A Python software package for least-cost transmission line routing. Given
+  a set of start/goal connection points and geospatial cost raster layers,
+  geopath identifies the lowest-cost physical route for new transmission
+  lines using the A* search algorithm.
+type: software
+version: "1.0.0"
+date-released: "2026-12-10"
+repository-code: "https://github.com/pnnl/geopath"
+license: BSD-2-Clause
+authors:
+  - family-names: Mongird
+    given-names: Kendall
+    email: kendall.mongird@pnnl.gov
+    affiliation: Pacific Northwest National Laboratory
+  - family-names: Schweitzer
+    given-names: Eran
+    email: eran.schweitzer@pnnl.gov
+    affiliation: Pacific Northwest National Laboratory
+keywords:
+  - transmission routing
+  - least-cost path
+  - A* search
+  - geospatial analysis
+  - power systems

@@ -70,3 +70,20 @@ Thumbs.db
 .mypy_cache/
 .dmypy.json
 dmypy.json
+
+# Local progress/memory file
+PROGRESS.md
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sphinx docs build output (rebuild locally with sphinx-build)
+docs/_build/
+
+# Routed output shapefiles generated when running the quickstart notebook/examples
+example_data/routes.*
+
+# scripts/ -- standalone one-off visualization scripts (e.g.
+# build_cost_surface_gif.py) and their outputs/cache. Not part of the
+# installable package; excluded from the repo entirely.
+/scripts

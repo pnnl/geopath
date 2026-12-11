@@ -24,7 +24,30 @@ dependencies = [
     "tomli",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+]
+docs = [
+    "sphinx",
+    "myst-nb",
+    "furo",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "jupyter",
+    "nbconvert",
+    "matplotlib",
+    "contextily",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: end-to-end tests that run the real A* router against the bundled example_data/ sample dataset (fast, but exercises file I/O, rasterio, and multiprocessing -- not pure unit tests).",
+]
 
 
